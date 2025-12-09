@@ -156,7 +156,12 @@ const ResultScreen: React.FC<ResultScreenProps> = ({ result, onRetest, onGoToCol
           <h3 className="text-xl font-bold text-gray-800 mb-6 text-center">나의 성향 분포</h3>
           <div className="h-[300px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <RadarChart cx="50%" cy="50%" outerRadius="80%" data={radarData}>
+              <RadarChart 
+                cx="50%" 
+                cy="50%" 
+                outerRadius={window.innerWidth < 400 ? "60%" : window.innerWidth < 600 ? "70%" : "80%"} 
+                data={radarData}
+              >
                 <PolarGrid />
                 <PolarAngleAxis dataKey="subject" tick={{ fill: '#6B7280', fontSize: 12, fontWeight: 600 }} />
                 <PolarRadiusAxis angle={30} domain={[0, 100]} tick={false} axisLine={false} />
